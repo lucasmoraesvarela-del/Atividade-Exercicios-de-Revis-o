@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Simples</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora</h2>
+    <p>Clique no botão para calcular</p>
+
+    <button onclick="calcular()">Iniciar cálculo</button>
+
+    <h3 id="resultado"></h3>
+</div>
+
+<script>
+    function calcular() {
+        // Solicita operação
+        let operacao = prompt("Escolha a operação: +, -, *, /");
+
+        // Solicita números
+        let num1 = parseFloat(prompt("Digite o primeiro número:"));
+        let num2 = parseFloat(prompt("Digite o segundo número:"));
+
+        let resultado;
+
+        // Verifica operação
+        if (operacao === "+") {
+            resultado = num1 + num2;
+        } 
+        else if (operacao === "-") {
+            resultado = num1 - num2;
+        } 
+        else if (operacao === "*") {
+            resultado = num1 * num2;
+        } 
+        else if (operacao === "/") {
+            if (num2 === 0) {
+                alert("Não é possível dividir por zero!");
+                return;
+            }
+            resultado = num1 / num2;
+        } 
+        else {
+            alert("Operação inválida!");
+            return;
+        }
+
+        // Mostra no alert
+        alert("Resultado: " + resultado);
+
+        // Mostra na página
+        document.getElementById("resultado").innerText = "Resultado: " + resultado;
+    }
+</script>
+
+</body>
+</html>

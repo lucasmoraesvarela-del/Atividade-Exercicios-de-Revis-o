@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Manipulação do DOM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        div {
+            padding: 10px;
+            background-color: #f2f2f2;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #16a085;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo">Título Principal</h1>
+    <h2 id="subtitulo">Subtítulo da página</h2>
+
+    <div id="bloco">Este é um bloco div</div>
+
+    <p id="paragrafo">Este é um parágrafo inicial</p>
+
+    <input type="text" id="campo" value="Texto inicial">
+
+    <br><br>
+    <button onclick="alterarTexto()">Alterar conteúdo</button>
+
+    <script>
+        function alterarTexto() {
+            // Caixa de diálogo
+            let novoTexto = prompt("Digite um novo texto para o parágrafo:");
+
+            // Verifica se o usuário digitou algo
+            if (novoTexto !== null && novoTexto !== "") {
+                document.getElementById("paragrafo").innerText = novoTexto;
+            }
+
+            // Outra alteração usando prompt
+            let novoTitulo = prompt("Digite um novo título:");
+
+            if (novoTitulo !== null && novoTitulo !== "") {
+                document.getElementById("titulo").innerText = novoTitulo;
+            }
+
+            // Alterando input também
+            let novoInput = prompt("Digite um novo valor para o input:");
+
+            if (novoInput !== null && novoInput !== "") {
+                document.getElementById("campo").value = novoInput;
+            }
+
+            // Alterando div
+            document.getElementById("bloco").innerText = "Conteúdo atualizado via JavaScript!";
+        }
+    </script>
+
+</body>
+</html>

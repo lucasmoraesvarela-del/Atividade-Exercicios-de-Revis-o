@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de IMC</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora de IMC</h2>
+
+    <button onclick="calcularIMC()">Iniciar cálculo</button>
+
+    <p id="resultado"></p>
+</div>
+
+<script>
+    function calcularIMC() {
+
+        // a) Nome
+        let nome = prompt("Digite o nome da pessoa:");
+
+        // b) Altura em cm
+        let alturaCm = parseFloat(prompt("Digite a altura em centímetros:"));
+
+        // c) Peso em kg
+        let peso = parseFloat(prompt("Digite o peso em kg:"));
+
+        // d) Conversão já feita acima com parseFloat
+
+        // e) Converter altura para metros
+        let alturaM = alturaCm / 100;
+
+        // f) Cálculo do IMC
+        let imc = peso / (alturaM * alturaM);
+
+        let classificacao = "";
+
+        // g) Classificação
+        if (imc < 16) {
+            classificacao = "Baixo peso muito grave";
+        } 
+        else if (imc >= 16 && imc <= 16.99) {
+            classificacao = "Baixo peso grave";
+        } 
+        else if (imc >= 17 && imc <= 18.49) {
+            classificacao = "Baixo peso";
+        } 
+        else if (imc >= 18.5 && imc <= 24.99) {
+            classificacao = "Peso normal";
+        } 
+        else if (imc >= 25 && imc <= 29.99) {
+            classificacao = "Sobrepeso";
+        } 
+        else if (imc >= 30 && imc <= 34.99) {
+            classificacao = "Obesidade grau I";
+        } 
+        else if (imc >= 35 && imc <= 39.99) {
+            classificacao = "Obesidade grau II";
+        } 
+        else {
+            classificacao = "Obesidade grau III";
+        }
+
+        // h) Saída final
+        let mensagem = nome + " possui índice de massa corporal igual a " 
+                       + imc.toFixed(2) + ", sendo classificado como: " 
+                       + classificacao + ".";
+
+        // Mostra no alert
+        alert(mensagem);
+
+        // Mostra na página
+        document.getElementById("resultado").innerText = mensagem;
+    }
+</script>
+
+</body>
+</html>
